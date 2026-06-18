@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+
+<h1>{{ profile_user.username }}</h1>
+
+<p>
+Followers : {{ followers }}
+</p>
+
+<p>
+Following : {{ following }}
+</p>
+
+<a href="{% url 'follow_user' profile_user.id %}">
+Follow
+</a>
+
+<hr>
+
+<h2>User Posts</h2>
+
+{% for post in posts %}
+
+<p>{{ post.content }}</p>
+
+<hr>
+
+{% endfor %}
+
+<a href="/">
+Back Home
+</a>
+
+</body>
+</html>

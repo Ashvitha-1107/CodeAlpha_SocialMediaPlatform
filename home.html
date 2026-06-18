@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Social Media Platform</title>
+</head>
+<body>
+
+<h1>Mini Social Media Platform</h1>
+
+<a href="/logout/">Logout</a>
+
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">
+        Create Post
+    </button>
+</form>
+
+<hr>
+
+{% for post in posts %}
+
+<div>
+
+    <h3>
+        <a href="{% url 'profile' post.user.id %}">
+            {{ post.user.username }}
+        </a>
+    </h3>
+
+    <p>{{ post.content }}</p>
+
+    <p>
+        Likes: {{ post.like_set.count }}
+    </p>
+
+    <a href="{% url 'like_post' post.id %}">
+        ❤️ Like
+    </a>
+
+    <h4>Comments</h4>
+
+    {% for comment in post.comment_set.all %}
+        <p>
+            <b>{{ comment.user.username }}</b> :
+            {{ comment.text }}
+        </p>
+    {% endfor %}
+
+    <form method="post"
+          action="{% url 'add_comment' post.id %}">
+
+        {% csrf_token %}
+
+        <input type="text"
+               name="comment"
+               placeholder="Write comment">
+
+        <button type="submit">
+            Comment
+        </button>
+
+    </form>
+
+    <br>
+
+    <small>{{ post.created_at }}</small>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
